@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cadastro de Publicação</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+
+</head>
+<body>
+  <!-- Barra Superior -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggle" class="menu-btn">&#9776;</button>
+        <img src="img/Logo em azul.png" alt="topbarlogo" class="topbarlogo" />
+      </div>
+      <div class="topbar-right">
+        <span class="notification-icon">&#128276;</span>
+        <span class="user-profile">
+          <img src="img/avatar.jpg" alt="Avatar" class="avatar" />
+          <span class="user-info">
+            <span class="user-name">Nome Completo</span>
+            <span class="user-desc">Aluno</span>
+          </span>
+        </span>
+      </div>
+    </header>
+
+  <!-- Menu lateral oculto inicialmente -->
+  <nav id="sideMenu" class="side-menu">
+
+    <ul>
+      <img src="img/Logo em branco.png" alt="menulogo" class="menulogo"/>
+      <li><a href="Consulta.html">Consulta</a></li>
+      <li><a href="Publicacoes.html">Publicação</a></li>
+      <li><a href="Suporte.html">Suporte</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="publication-card">
+      <h2>INFORMAÇÕES DE PUBLICAÇÃO</h2>
+      <form id="publicationForm" class="publication-form">
+        <div class="form-row">
+          <div class="form-group grow2">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" placeholder="Insira o título da publicação" />
+          </div>
+          <div class="form-group small">
+            <label for="data">Data</label>
+            <input type="text" id="data" name="data" placeholder="DD/MM/AAAA" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group grow2">
+            <label for="assunto">Assunto</label>
+            <input type="text" id="assunto" name="assunto" placeholder="Insira os assuntos da publicação" />
+          </div>
+          <div class="form-group small">
+            <label for="capa">Capa</label>
+            <input type="text" id="capa" name="capa" placeholder="Imagem de capa" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecione o tipo de publicação</option>
+              <option value="artigo">Artigo</option>
+              <option value="livro">Livro</option>
+              <option value="relatorio">Relatório</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="autor">Autor</label>
+            <select id="autor" name="autor" required>
+              <option value="">Selecione o autor da publicação</option>
+              <option value="autor1">Autor 1</option>
+              <option value="autor2">Autor 2</option>
+              <option value="autor3">Autor 3</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="curso">Curso</label>
+            <select id="curso" name="curso" required>
+              <option value="">Selecione o curso referente à publicação</option>
+              <option value="curso1">Curso 1</option>
+              <option value="curso2">Curso 2</option>
+              <option value="curso3">Curso 3</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="attach-btn" id="attachContent">Anexar conteúdo</button>
+          <button type="button" class="attach-btn" id="attachAuthorization">Anexar termo de autoautorização</button>
+          <button type="submit" class="save-btn">SALVAR</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

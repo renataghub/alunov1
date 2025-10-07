@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <title>Suporte</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-btn">☰</button>
+      <img src="img/Logo em azul.png" alt="topbarlogo" class="topbarlogo" />
+    </div>
+    <div class="topbar-right">
+      <span class="notification-icon">🔔</span>
+      <span class="user-profile">
+        <img src="img/avatar.jpg" alt="Avatar" class="avatar" />
+        <span class="user-info">
+          <span class="user-name">Nome Completo</span>
+          <span class="user-desc">Aluno</span>
+        </span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Menu lateral oculto inicialmente -->
+  <nav id="sideMenu" class="side-menu">
+    <ul>
+      <img src="img/Logo em branco.png" alt="menulogo" class="menulogo"/>
+      <li><a href="Consulta.html">Consulta</a></li>
+      <li><a href="Publicacoes.html">Publicação</a></li>
+      <li><a href="Suporte.html">Suporte</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="support-section">
+      <h2>SUPORTE</h2>
+
+      <!-- Formulário de busca por FAQ ou tópicos -->
+      <form id="faqSearchForm" class="search-form">
+        <input
+          type="text"
+          id="faqSearchInput"
+          placeholder="Busque por dúvidas frequentes..."
+        />
+        <button type="button" id="faqSearchIconBtn" class="icon-btn">🔍</button>
+        <button type="submit" class="search-btn">Contatar</button>
+      </form>
+
+      <div id="faqResults" class="faq-results"></div>
+
+      <!-- Lista de perguntas frequentes pré-carregadas -->
+      <div class="faq-list">
+        <h3>Perguntas Frequentes</h3>
+        <ul>
+          <li>
+            <strong>Como fazer login no sistema?</strong>
+            <p>Para fazer login, clique no botão "Login" e insira seu usuário e senha.</p>
+          </li>
+          <li>
+            <strong>Como recuperar minha senha?</strong>
+            <p>Use o link "Esqueci a senha" na tela de login para receber instruções por e-mail.</p>
+          </li>
+          <li>
+            <strong>Como anexar documentos às publicações?</strong>
+            <p>Na tela de publicações, utilize os botões "Anexar conteúdo" e "Anexar termo de autoautorização".</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

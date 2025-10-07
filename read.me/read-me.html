@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<title>README - Funcionalidades JavaScript</title>
+<style>
+  body { font-family: Arial, sans-serif; line-height: 1.5; margin: 2rem; background: #f9f9f9; color: #333; }
+  h1, h2 { color: #38488f; }
+  pre { background: #eee; border: 1px solid #ccc; padding: 1rem; overflow-x: auto; }
+  section { margin-bottom: 2rem; }
+</style>
+</head>
+<body>
+  <h1>Funcionalidades JavaScript do Projeto</h1>
+  <p>Este documento resume e explica as principais partes do arquivo <code>js/script.js</code> usado para controlar as funcionalidades das três telas (Consulta, Publicação e Suporte) do projeto.</p>
+
+  <section>
+    <h2>1. Controle do Menu Sanduíche (Menu Lateral)</h2>
+    <p>O botão menu sanduíche (<code>#menuToggle</code>) controla a visibilidade do menu lateral (<code>#sideMenu</code>). A classe <code>.active</code> é adicionada ou removida para mostrar ou esconder o menu. O corpo (<code>body</code>) recebe ou remove a classe <code>menu-open</code>, evitando deslocamento horizontal. Clicar na logo do menu ou nos links fecha o menu.</p>
+    <pre><code>const menuToggle = document.getElementById('menuToggle');
+const sideMenu = document.getElementById('sideMenu');
+const menuLogo = document.querySelector('.menulogo');
+const menuLinks = document.querySelectorAll('#sideMenu ul li a');
+
+menuToggle.addEventListener('click', () => {
+  sideMenu.classList.toggle('active');
+  document.body.classList.toggle('menu-open');
+});
+
+menuLogo.addEventListener('click', () => {
+  sideMenu.classList.remove('active');
+  document.body.classList.remove('menu-open');
+});
+
+menuLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+    document.body.classList.remove('menu-open');
+  });
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>2. Tela de Consulta</h2>
+    <p>Controle do formulário de busca que lê o input e filtra resultados simulados. Os resultados são exibidos dinamicamente no DOM.</p>
+    <pre><code>document.getElementById('searchForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  buscarDocumentos();
+});
+
+document.getElementById('searchIconBtn').addEventListener('click', function() {
+  buscarDocumentos();
+});
+
+function buscarDocumentos() {
+  const query = document.getElementById('searchInput').value.trim();
+  const results = document.getElementById('results');
+  results.innerHTML = '';
+
+  if (query === '') {
+    results.innerHTML = '&lt;p&gt;Digite um termo para buscar publicações.&lt;/p&gt;';
+    return;
+  }
+
+  const items = [
+    { titulo: 'Documento 01', descricao: 'Descrição do documento 01.' },
+    { titulo: 'Documento 02', descricao: 'Descrição do documento 02.' }
+  ].filter(item => item.titulo.toLowerCase().includes(query.toLowerCase()));
+
+  if (items.length === 0) {
+    results.innerHTML = '&lt;p&gt;Nenhum documento encontrado.&lt;/p&gt;';
+  } else {
+    results.innerHTML = items.map(item =>
+      `&lt;div class="result-item"&gt;
+         &lt;strong&gt;${item.titulo}&lt;/strong&gt;&lt;br&gt;
+         &lt;span&gt;${item.descricao}&lt;/span&gt;
+       &lt;/div&gt;`
+    ).join('');
+  }
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>3. Tela de Publicação</h2>
+    <p>Funções para tratar os botões anexar conteúdo e anexar termo de autoautorização e salvar os dados do formulário, com alertas simulados.</p>
+    <pre><code>document.getElementById('attachContent').addEventListener('click', function() {
+  alert('Função para anexar conteúdo!');
+});
+
+document.getElementById('attachAuthorization').addEventListener('click', function() {
+  alert('Função para anexar termo de autoautorização!');
+});
+
+document.getElementById('publicationForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('Publicação salva!');
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>4. Recomendações</h2>
+    <p>Expanda as funcionalidades substituindo os alertas por funções reais de anexação, validação e envio de dados.</p>
+  </section>
+</body>
+</html>

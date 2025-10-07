@@ -1,0 +1,505 @@
+body {
+  background: #eef1f2;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 10px 24px;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Espaçamento entre botão e logo */
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.topbarlogo {
+  width: 100px;
+  padding: 0;
+  display: block;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.notification-icon {
+  font-size: 1.5rem;
+}
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+.user-name {
+  font-weight: 600;
+}
+.user-desc {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+main {
+  margin-top: 32px;
+}
+.search-card {
+  background: #fff;
+  margin: 32px auto;
+  padding: 24px;
+  max-width: 900px;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px #0001;
+}
+.search-card h2 {
+  margin-bottom: 18px;
+  color: #38488f;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#searchInput {
+  flex: 1;
+  padding: 10px 18px;
+  font-size: 1rem;
+  border: 1px solid #38488f;
+  border-radius: 8px;
+}
+.icon-btn {
+  background: #38488f;
+  border: 1px solid #38488f;
+  border-radius: 8px;
+  font-size: 1.3em;
+  cursor: pointer;
+  padding: 5px 12px;
+}
+.search-btn {
+  background: #38488f;
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.search-btn:hover {
+  background: #2d3867;
+}
+
+#results {
+  margin-top: 28px;
+}
+
+/* Estilos para o menu lateral */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -250px; /* escondido à esquerda */
+  width: 250px;
+  height: 100vh;
+  background-color: #2d3867;
+  box-shadow: 2px 0 12px rgb(0 0 0 / 0.2);
+  padding-top: 20px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.side-menu ul li {
+  margin: 20px 0;
+}
+.side-menu ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 24px;
+  display: block;
+  transition: background-color 0.2s;
+}
+.side-menu ul li a:hover {
+  background-color: #2d3867;
+  border-radius: 6px;
+}
+
+.menulogo {
+  padding: 25px;
+  width: 200px;
+  cursor: pointer;
+}
+
+/* Quando o menu estiver ativo */
+.side-menu.active {
+  left: 0;
+}
+
+/* Ajuste para empurrar conteúdo (opcional) */
+body.menu-open {
+  overflow-x: hidden;
+  /* Pode adicionar margem esquerda se quiser empurrar conteúdo */
+}
+
+
+/* Estilos para busca recente*/
+.recently-added {
+  background: #fff;
+  margin: 32px auto;
+  padding: 24px;
+  max-width: 900px;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px #0001;
+}
+.recently-added h2 {
+  color: #38488f;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.recent-list li {
+  margin-bottom: 16px;
+  color: #222;
+}
+.recent-list li strong {
+  font-weight: 600;
+}
+.recent-list li span {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+    /*CSS para card dos recentes */
+      .recently-added {
+        background: #fff;
+        margin: 16px auto 40px;
+        padding: 24px 32px;
+        max-width: 900px;
+        border-radius: 18px;
+        box-shadow: 0 2px 10px #0001;
+      }
+
+      .recently-added h2 {
+        color: #38488f;
+        font-size: 1.25rem;
+        font-weight: bold;
+        margin-bottom: 18px;
+      }
+
+      .recent-cards {
+        display: flex;
+        gap: 18px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: #f7f9fc;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+        overflow: hidden;
+        width: 28%;
+        min-width: 180px;
+        cursor: pointer;
+        transition: transform 0.15s ease-in-out;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+      }
+
+      .card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .card-content {
+        padding: 12px 16px;
+      }
+
+      .card-content strong {
+        display: block;
+        font-weight: 600;
+        color: #38488f;
+        margin-bottom: 6px;
+      }
+
+      .card-content span {
+        font-size: 0.9rem;
+        color: #555;
+        font-style: italic;
+      }
+
+
+/* Section para publicação */
+.publication-card {
+  background: #fff;
+  margin: 32px auto;
+  padding: 32px;
+  max-width: 1040px;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px #0001;
+}
+
+.publication-card h2 {
+  color: #38488f;
+  font-size: 1.28rem;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+/* Agrupamento de linhas do formulário */
+.publication-form .form-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 15px;
+}
+
+.publication-form .form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.publication-form .form-group.grow2 {
+  flex: 2; /* para campos grandes, como Título e Assunto */
+}
+.publication-form .form-group.small {
+  flex: 1;
+  min-width: 180px;
+}
+
+.publication-form label {
+  color: #38488f;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.publication-form input {
+  font-size: 1rem;
+  padding: 12px;
+  border: 2px solid #38488f;
+  border-radius: 9px;
+  background: #f1f4fd;
+  color: #333;
+  outline: none;
+  margin-bottom: 2px;
+}
+
+.publication-form input:focus {
+  border-color: #2d3867;
+}
+
+/* Botões abaixo do formulário */
+.form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 36px;
+  justify-content: flex-end;
+  flex-wrap: wrap; /* Permitir que os botões quebrem para a próxima linha */
+}
+
+.attach-btn {
+  background: #a2a6b9;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  padding: 16px 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.attach-btn:hover {
+  background: #38488f;
+}
+
+.save-btn {
+  background: #38488f;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-btn:hover {
+  background: #2d3867;
+}
+
+
+.attach-btn, .save-btn {
+  flex: 1 1 160px;  /* base para tamanho, permite crescer e encolher */
+  min-width: 140px;  /* tamanho mínimo para o botão não ficar muito pequeno */
+  text-align: center;
+  padding: 16px 32px; /* mantém padding consistente */
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .publication-card {
+    padding: 16px 16px;
+    max-width: 98vw;
+  }
+  .publication-form .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-actions {
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center; /* Centralizar na tela pequena */
+  }
+}
+
+
+/* Estilos para os select choices*/
+.publication-form select {
+  font-size: 1rem;
+  padding: 12px;
+  border: 2px solid #38488f;
+  border-radius: 9px;
+  background: #f1f4fd;
+  color: #333;
+  margin-bottom: 2px;
+  -webkit-appearance: none; /* Remover estilo padrão para customizar */
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.publication-form select:focus {
+  border-color: #2d3867;
+}
+
+
+
+
+
+/*Organização do input de pesquisa da tela de suporte */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;           /* ocupa toda largura do container */
+  max-width: 900px;      /* limite máximo de largura */
+  margin: 0 auto;        /* centralizado horizontalmente */
+  flex-wrap: wrap;       /* permite quebrar linhas em telas pequenas */
+}
+
+.search-form input[type="text"] {
+  flex: 1 1 auto;        /* cresce para ocupar espaço disponível */
+  min-width: 200px;      /* largura mínima para não colapsar */
+  padding: 10px 18px;
+  font-size: 1rem;
+  border: 1px solid #38488f;
+  border-radius: 8px;
+}
+
+.icon-btn, .search-btn {
+  flex: 0 0 auto;        /* mantém tamanho fixo */
+  min-width: 40px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;  /* empilha verticalmente em tela pequena */
+    gap: 8px;
+  }
+  .icon-btn, .search-btn {
+    width: 100%;            /* botões ocupam toda largura no mobile */
+  }
+}
+
+/* Estilos locais para a seção de suporte */
+    .support-section {
+      background: #fff;
+      margin: 32px auto;
+      padding: 24px 32px;
+      max-width: 900px;
+      border-radius: 18px;
+      box-shadow: 0 2px 10px #0001;
+    }
+    .support-section h2 {
+      color: #38488f;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 24px;
+    }
+
+
+    .faq-list h3 {
+      margin-top: 32px;
+      color: #38488f;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .faq-list ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .faq-list li {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .faq-list li strong {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .faq-results {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f7f9fc;
+      border-radius: 12px;
+      min-height: 120px;
+    }
+    .faq-item h4 {
+      margin: 0 0 6px 0;
+      color: #2d3867;
+    }
+    .faq-item p {
+      margin: 0;
+      color: #555;
+      font-style: italic;
+    }

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<readme>
+  <title>Funcionalidades JavaScript do Projeto</title>
+  <description>
+    Este documento resume e explica as principais partes do arquivo js/script.js usado para controlar as funcionalidades das três telas (Consulta, Publicação e Suporte) do projeto.
+  </description>
+
+  <section id="menu-sanduiche">
+    <title>Controle do Menu Sanduíche (Menu Lateral)</title>
+    <description>
+      O botão menu sanduíche (#menuToggle) controla a visibilidade do menu lateral (#sideMenu). A classe 'active' é adicionada ou removida para mostrar ou esconder o menu. O corpo do documento recebe/remover a classe 'menu-open'. Clicar na logo do menu ou nos links fecha o menu.
+    </description>
+    <code language="js"><![CDATA[
+const menuToggle = document.getElementById('menuToggle');
+const sideMenu = document.getElementById('sideMenu');
+const menuLogo = document.querySelector('.menulogo');
+const menuLinks = document.querySelectorAll('#sideMenu ul li a');
+
+menuToggle.addEventListener('click', () => {
+  sideMenu.classList.toggle('active');
+  document.body.classList.toggle('menu-open');
+});
+
+menuLogo.addEventListener('click', () => {
+  sideMenu.classList.remove('active');
+  document.body.classList.remove('menu-open');
+});
+
+menuLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    sideMenu.classList.remove('active');
+    document.body.classList.remove('menu-open');
+  });
+});
+    ]]></code>
+  </section>
+
+  <section id="consulta">
+    <title>Tela de Consulta</title>
+    <description>
+      Controle do formulário de busca que lê o input e filtra resultados simulados. Os resultados são exibidos dinamicamente no DOM.
+    </description>
+    <code language="js"><![CDATA[
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  buscarDocumentos();
+});
+
+document.getElementById('searchIconBtn').addEventListener('click', function() {
+  buscarDocumentos();
+});
+
+function buscarDocumentos() {
+  const query = document.getElementById('searchInput').value.trim();
+  const results = document.getElementById('results');
+  results.innerHTML = '';
+
+  if (query === '') {
+    results.innerHTML = '<p>Digite um termo para buscar publicações.</p>';
+    return;
+  }
+
+  const items = [
+    { titulo: 'Documento 01', descricao: 'Descrição do documento 01.' },
+    { titulo: 'Documento 02', descricao: 'Descrição do documento 02.' }
+  ].filter(item => item.titulo.toLowerCase().includes(query.toLowerCase()));
+
+  if (items.length === 0) {
+    results.innerHTML = '<p>Nenhum documento encontrado.</p>';
+  } else {
+    results.innerHTML = items.map(item =>
+      `<div class="result-item">
+         <strong>${item.titulo}</strong><br>
+         <span>${item.descricao}</span>
+       </div>`
+    ).join('');
+  }
+}
+    ]]></code>
+  </section>
+
+  <section id="publicacao">
+    <title>Tela de Publicação</title>
+    <description>
+      Funções para tratar os botões anexar conteúdo e anexar termo de autoautorização e salvar os dados do formulário, com alertas simulados.
+    </description>
+    <code language="js"><![CDATA[
+document.getElementById('attachContent').addEventListener('click', function() {
+  alert('Função para anexar conteúdo!');
+});
+
+document.getElementById('attachAuthorization').addEventListener('click', function() {
+  alert('Função para anexar termo de autoautorização!');
+});
+
+document.getElementById('publicationForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('Publicação salva!');
+});
+    ]]></code>
+  </section>
+
+  <section id="recomendacoes">
+    <title>Recomendações</title>
+    <description>
+      Expanda as funcionalidades substituindo os alertas por funções reais de anexação, validação e envio de dados.
+    </description>
+  </section>
+</readme>
